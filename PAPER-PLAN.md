@@ -52,9 +52,15 @@ score, and no claim is called reproduced or refuted when any setting differs (`c
   are not comparable as labelled.
 - No found work diffs vendor headlines against vendor per-question files. That is Arm 1 and the paper's lead.
 
+## Related work paragraph (draft, 2026-12-13, from full-text reads; recheck quotes before submission)
+
+Two recent works sit closest. EvalMem (Liu et al., arXiv 2609.22231 v2, 2 Nov 2026) diagnoses seven research memory systems (TiMem, O-Mem, EverMemOS, MemOS, MemBox, MemoryOS, GAM) on LoCoMo (1,986 questions incl. 446 negative), LongMemEval-S (500) and its own DynaMem-Bench, with gpt-4o-mini answers, gpt-5-mini judging and LLM "Examiners" that attribute errors to encoding, retrieval or generation. It runs every system itself under one configuration and never states or checks a vendor's published number, and none of the five commercial systems we audit is in it. Maximem's blog "The state of AI memory in 2026: claimed vs observed" (27 May 2026, updated 28 Oct 2026) re-runs hosted Mem0 on LongMemEval with gpt-5 and reports 57.5% and 73.8% observed against a published 93.4%, attributing the gap to dataset-specific prompt rules it reads from Mem0's committed prompt files; Maximem sells a competing memory product (Synap), its own per-question outputs are not published, and its Zep and SuperMemory numbers appear only as images. Neither work counts correct answers in a vendor's own committed per-question result files against that vendor's headline, which is our Arm 1; Maximem's prompt-file audit is the nearest overlap and is cited as such. Our Arm 2 (judge variation) overlaps EvalMem's backup-judge check (at most 0.6 pp shift) and arXiv 2609.38021 only in method, not in subject.
+
+Overlap per arm: Arm 1 none (Maximem adjacent: prompt files, not outputs). Arm 2 method overlap with EvalMem and 2609.38021. Arm 3 no system overlap with EvalMem; Maximem re-runs Mem0/Zep/SuperMemory hosted, we run self-hosted OSS at $0.
+
 ## Order of work
 
-1. Read EvalMem and Maximem in full; write the related-work paragraph -> verify: overlap stated per arm.
+1. DONE 2026-12-13: read EvalMem and Maximem in full; related-work paragraph above -> verify: overlap stated per arm.
 2. Arm 1 for Zep 2025 paper, Supermemory, Letta -> verify: each row has a pinned URL + commit or "no artifact".
 3. Arm 2 on Mem0's April files: re-judge the committed generated answers with gpt-4o and the LongMemEval prompts, and with
    one open judge -> verify: per-question agreement table, kappa, and the score under each judge. Needs a key.
