@@ -31,10 +31,10 @@ score, and no claim is called reproduced or refuted when any setting differs (`c
 | MemPalace 3.11.0 | 96.6% R@5, LongMemEval-S | reproduces exactly, 483/500; BM25 476/500, McNemar p = 0.28 (done 2026-11-10) | n/a (retrieval only) | done |
 | Mem0 Platform | LME 94.4 / 94.8, LoCoMo 92.5 / 91.8 (top 200 / 50) | **no file for any of the four.** Committed files (edcd6f1, gpt-5 answerer and judge) recount to 467/500, 452/500, 1410/1540, 1273/1540, the README's values before PR #8 (2026-05-13) raised them and changed only README.md | possible on the April files ($, answers are in the files) | platform: terms 2.3(i) restrict benchmarking, not run; OSS SDK: Apache 2.0, runnable |
 | Zep Cloud | LoCoMo 94.7, LME 90.2 (gpt-5.4) | no file on the claims page; committed `benchmarks/locomo/experiments` are 5 configs x 10 runs with gpt-4o-mini, means 0.696 to 0.803, a different setting | only on committed LoCoMo runs | Cloud: terms 2.3(i) need written consent to publish; Graphiti (Apache 2.0) runnable |
-| Zep paper 2025 | LME-S 71.2 (gpt-4o) | **no file**: getzep/zep-papers@4b7f26c has `zep_longmem_eval.ipynb` with no saved outputs and no results JSON | | Graphiti + local LLM only ($0 rule) |
+| Zep paper 2025 | LME-S 71.2 (gpt-4o) | **no file**: getzep/zep-papers@4b7f26c has `zep_longmem_eval.ipynb` with no saved outputs and no results JSON (rechecked 2026-12-15: HEAD still 4b7f26cc76cc; the only result-like files are the LoCoMo grades and search results) | | Graphiti + local LLM only ($0 rule) |
 | Zep blog 2025 | LoCoMo 75.14 +/- .17 | **adds up**: `zep_locomo_grades.json` (sha256 2ecb7010...) gives 1157/1540 = 75.13%; all four category values match exactly | | |
-| Supermemory | "#1", 95% Recall@15 / 97% Recall@20 on LME | **no file**: no results in supermemoryai/memorybench or supermemory (gh tree + code search); the report links only the GitHub org. Its compare page says "Neither has been reproduced under a matched setup" (supermemory.ai/compare/supermemory-vs-mem0, quote from a fetch agent, re-read before citing) | | retrieval claim fits Arm 3 at $0 if self-host runs |
-| Letta | LoCoMo 74.0 (gpt-4o-mini, filesystem agent) | **no file**: blog links letta-leaderboard `locomo_benchmark.py` (code, gpt-4o-mini, judge via `grade_sample`), no outputs committed; blog names no judge | | not reproducible as stated |
+| Supermemory | "#1", 95% Recall@15 / 97% Recall@20 on LME | **no file**: no results in supermemoryai/memorybench or supermemory (gh tree + code search; rechecked 2026-12-15 at memorybench@5d50af45d888 and supermemory@573060dcb5f0, 0 result-like json/jsonl/csv paths); the report links only the GitHub org. Its compare page says "Neither has been reproduced under a matched setup" (supermemory.ai/compare/supermemory-vs-mem0, quote from a fetch agent, re-read before citing) | | retrieval claim fits Arm 3 at $0 if self-host runs |
+| Letta | LoCoMo 74.0 (gpt-4o-mini, filesystem agent) | **no file**: blog links letta-leaderboard `locomo_benchmark.py` (code, gpt-4o-mini, judge via `grade_sample`), no outputs committed (rechecked 2026-12-15 at letta-leaderboard@802a79426327: `leaderboard/locomo/` holds the script, the agent prompt and the input `locomo10.json` only); blog names no judge | | not reproducible as stated |
 
 ## Prior work (from a search agent, 2026-11-20; open each before citing)
 
@@ -61,7 +61,7 @@ Overlap per arm: Arm 1 none (Maximem adjacent: prompt files, not outputs). Arm 2
 ## Order of work
 
 1. DONE 2026-12-13: read EvalMem and Maximem in full; related-work paragraph above -> verify: overlap stated per arm.
-2. Arm 1 for Zep 2025 paper, Supermemory, Letta -> verify: each row has a pinned URL + commit or "no artifact".
+2. DONE 2026-12-15: Arm 1 for Zep 2025 paper, Supermemory, Letta -> each row has a pinned commit and "no file" (gh api trees at HEAD).
 3. Arm 2 on Mem0's April files: re-judge the committed generated answers with gpt-4o and the LongMemEval prompts, and with
    one open judge -> verify: per-question agreement table, kappa, and the score under each judge. Needs a key.
 4. Arm 3: mem0 OSS, Graphiti, Supermemory self-host, MemPalace, BM25, embed on LongMemEval-S (pinned sha256), one answerer
