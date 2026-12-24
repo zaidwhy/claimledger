@@ -62,7 +62,7 @@ The raw-retrieval claim reproduces: `mempalace-raw` measured 96.6% (483/500), th
 | `mempalace-raw` | mempalace 3.11.0 drawers collection, one drawer per session, vector query only | `vector_only` |
 | `mempalace` | same palace through `mempalace.searcher.search_memories` defaults (lexical and closet ranking added) | `library_default` |
 
-The runner builds each session's text (`--index-text user_only`, the default, joins user turns; `all_turns` includes the assistant) so every adapter sees identical input. mempalace's README benchmark indexes user turns only, which is why that is the default. A question whose evidence sits in assistant text (`single-session-assistant`) is disadvantaged under `user_only`; the per-type table shows it.
+The runner builds each session's text (`--index-text user_only`, the default, joins user turns; `all_turns` includes the assistant) so every adapter sees identical input. mempalace's README benchmark indexes user turns only, which is why that is the default. A question whose evidence sits in assistant text (`single-session-assistant`) could be disadvantaged under `user_only`, but the 500-question per-type tables do not show a clear drop at recall_any@5: 96.4% (54/56) against 96.6% overall for mempalace-raw, 92.9% (52/56) against 95.2% for BM25. No `all_turns` run was made to compare.
 
 What was tried for the real library: `pip install mempalace` installs cleanly (3.11.0, depends on chromadb, numpy, onnxruntime, pyyaml). mem0 was not needed.
 
