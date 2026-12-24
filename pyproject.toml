@@ -12,8 +12,9 @@ license = { text = "MIT" }
 dependencies = ["click>=8.1", "pyyaml>=6.0"]
 
 [project.optional-dependencies]
-embed = ["chromadb>=1.5.4,<2"]
-mempalace = ["chromadb>=1.5.4,<2", "mempalace==3.11.0"]
+# tokenizers 1.0 removed enable_truncation, which chromadb 1.5.9 calls; chromadb itself sets no upper bound.
+embed = ["chromadb>=1.5.4,<2", "tokenizers<1"]
+mempalace = ["chromadb>=1.5.4,<2", "tokenizers<1", "mempalace==3.11.0"]
 dev = ["pytest>=7"]
 
 [project.scripts]

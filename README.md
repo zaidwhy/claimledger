@@ -79,4 +79,4 @@ What was tried for the real library: `pip install mempalace` installs cleanly (3
 
 ## Tests
 
-`pytest` (28 tests): recall against a hand-made fixture with known answers, deterministic slicing, dataset hash refusal, every setting present in the report, refusal text for each mismatched setting, claim files without settings rejected, judge parsing.
+`pip install -e ".[dev]"`, then `pytest` (28 tests): recall against a hand-made fixture with known answers, deterministic slicing, dataset hash refusal, every setting present in the report, refusal text for each mismatched setting, claim files without settings rejected, judge parsing.
