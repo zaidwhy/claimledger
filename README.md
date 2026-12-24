@@ -75,7 +75,7 @@ What was tried for the real library: `pip install mempalace` installs cleanly (3
 - A 50-question slice has a wide interval; read the interval, not the point value. `--slice 500` is the full benchmark.
 - Only `recall_any@k` claims at session granularity are comparable today.
 - The README claims are matched to settings by reading the README and the benchmark script. Where the README does not state a setting, the claim file says so in its `note`.
-- ChromaDB's default embedding on CPU is slow; a 50-question slice takes several minutes.
+- ChromaDB's default embedding on CPU is slow next to BM25: 101 s against 0.4 s for the 50-question slice here, and 793 s for the 500-question mempalace-raw run.
 
 ## Tests
 
